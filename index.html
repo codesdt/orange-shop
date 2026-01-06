@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orangefresh - 鲜橙特卖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .qr-modal {
+            cursor: pointer;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-orange-50 min-h-screen">
+    <!-- 顶部标题区 -->
+    <header class="bg-gradient-to-r from-orange-500 to-orange-600 text-white py-4 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 flex items-center justify-center">
+            <div class="flex items-center gap-3">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-wide">Orangefresh</h1>
+            </div>
+        </div>
+        <p class="text-center text-orange-100 text-sm mt-1">新鲜直达，甜蜜好橙</p>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="max-w-4xl mx-auto px-4 py-6 space-y-8">
+        
+        <!-- 商品展示区 -->
+        <section class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="md:flex">
+                <!-- 商品图片 -->
+                <div class="md:w-1/2 bg-gradient-to-br from-orange-100 to-orange-200 p-8 flex items-center justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div id="product-carousel" class="overflow-x-auto snap-x snap-mandatory scroll-smooth flex gap-4 pb-4" style="scrollbar-width: none; -ms-overflow-style: none;">
+                            <div class="snap-center shrink-0">
+                                <img src="iimages/1.jpg" 
+                                     alt="奉节脐橙1" 
+                                     class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-xl border-4 border-white">
+                            </div>
+                            <div class="snap-center shrink-0">
+                                <img src="iimages/2.jpg" 
+                                     alt="奉节脐橙2" 
+                                     class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-xl border-4 border-white">
+                            </div>
+                            <div class="snap-center shrink-0">
+                                <img src="iimages/3.jpg" 
+                                     alt="奉节脐橙3" 
+                                     class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-xl border-4 border-white">
+                            </div>
+                            <div class="snap-center shrink-0">
+                                <img src="iimages/4.jpg" 
+                                     alt="奉节脐橙4" 
+                                     class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-xl border-4 border-white">
+                            </div>
+                        </div>
+                        <div id="carousel-dots" class="flex justify-center gap-2 mt-4">
+                            <button type="button" class="carousel-dot w-3 h-3 rounded-full bg-orange-500 transition-all" data-index="0" onclick="scrollToImage(0)"></button>
+                            <button type="button" class="carousel-dot w-3 h-3 rounded-full bg-orange-200 transition-all" data-index="1" onclick="scrollToImage(1)"></button>
+                            <button type="button" class="carousel-dot w-3 h-3 rounded-full bg-orange-200 transition-all" data-index="2" onclick="scrollToImage(2)"></button>
+                            <button type="button" class="carousel-dot w-3 h-3 rounded-full bg-orange-200 transition-all" data-index="3" onclick="scrollToImage(3)"></button>
+                        </div>
+                        <button type="button" onclick="prevImage()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-orange-500 hover:bg-orange-50 transition-all opacity-0" id="carousel-prev" style="opacity: 1;">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="nextImage()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-orange-500 hover:bg-orange-50 transition-all" id="carousel-next">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品信息 -->
+                <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">奉节脐橙</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        来自重庆奉节自家果园，橙子树已有几十年历史。自然成熟，不催熟不打蜡，
+                        果肉细腻多汁，甜度高，是您品尝正宗奉节脐橙的绝佳选择。
+                    </p>
+                    
+                    <!-- 价格信息 -->
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl font-bold text-orange-600">¥<span id="price-display">50</span></span>
+                        <span class="text-gray-400 line-through">¥80</span>
+                        <span class="text-sm text-orange-500" id="unit-display">/箱（10斤装）</span>
+                    </div>
+                    
+                    <!-- 规格选择卡片 -->
+                    <div class="mb-4">
+                        <p class="text-sm font-medium text-gray-700 mb-2">选择规格：</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" 
+                                    class="spec-btn relative p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50 transition-all duration-200" 
+                                data-spec="10斤装" data-price="50">
+                                <div class="font-bold text-gray-800 text-lg">10斤装</div>
+                                <div class="text-orange-600 font-bold mt-1">¥50</div>
+                                <svg class="check-icon absolute top-2 right-2 w-5 h-5 text-orange-500 opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </button>
+                            <button type="button" 
+                                    class="spec-btn relative p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50 transition-all duration-200" 
+                                data-spec="20斤装" data-price="80">
+                                <div class="font-bold text-gray-800 text-lg">20斤装</div>
+                                <div class="text-orange-600 font-bold mt-1">¥80</div>
+                                <svg class="check-icon absolute top-2 right-2 w-5 h-5 text-orange-500 opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 数量选择和总金额 -->
+                    <div class="mb-4">
+                        <p class="text-sm font-medium text-gray-700 mb-2">购买数量：</p>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="product-qty-decrease" class="w-10 h-10 rounded-lg border-2 border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xl font-bold transition-all">−</button>
+                                <input type="number" 
+                                       id="product-quantity" 
+                                       value="1"
+                                       min="1"
+                                       max="10"
+                                       class="w-16 text-center px-2 py-2 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-lg font-medium">
+                                <button type="button" id="product-qty-increase" class="w-10 h-10 rounded-lg border-2 border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xl font-bold transition-all">+</button>
+                            </div>
+                            <div class="flex-1 text-right">
+                                <span class="text-gray-600">合计：</span>
+                                <span class="text-2xl font-bold text-orange-600">¥<span id="total-price">50</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 付款指引区 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                付款指引
+            </h3>
+            <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 mb-4">
+                <p class="text-orange-800 text-sm font-medium flex items-start gap-2">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span><strong>重要：</strong>付款时请在支付备注中填写您的手机号后4位，以便我们核对订单。</span>
+                </p>
+            </div>
+            <p class="text-gray-600 mb-4 text-sm">请长按保存收款码，付款后填写下方订单信息</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- 微信收款码 -->
+                <div class="text-center">
+                    <p class="text-sm font-medium text-gray-700 mb-2">微信支付</p>
+                    <img src="iimages/wechat-qr.png" 
+                         alt="微信收款码" 
+                         class="qr-modal mx-auto w-36 h-36 rounded-lg shadow-md border border-orange-100 object-cover"
+                         onclick="openQrModal(this.src)">
+                </div>
+                
+                <!-- 支付宝收款码 -->
+                <div class="text-center">
+                    <p class="text-sm font-medium text-gray-700 mb-2">支付宝</p>
+                    <img src="iimages/alipay-qr.png" 
+                         alt="支付宝收款码" 
+                         class="qr-modal mx-auto w-36 h-36 rounded-lg shadow-md border border-orange-100 object-cover"
+                         onclick="openQrModal(this.src)">
+                </div>
+            </div>
+        </section>
+
+        <!-- 订单表单区 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                订单信息
+            </h3>
+            
+            <form id="order-form" class="space-y-5">
+                <!-- 姓名 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">收货人姓名 <span class="text-red-500">*</span></label>
+                    <input type="text" 
+                           id="name" 
+                           name="name"
+                           maxlength="10"
+                           placeholder="请输入2-10位姓名"
+                           class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                    <p class="text-red-500 text-xs mt-1 hidden" id="name-error"></p>
+                </div>
+                
+                <!-- 手机号 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">联系电话 <span class="text-red-500">*</span></label>
+                    <input type="tel" 
+                           id="phone" 
+                           name="phone"
+                           maxlength="11"
+                           placeholder="请输入11位手机号"
+                           class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                    <p class="text-red-500 text-xs mt-1 hidden" id="phone-error"></p>
+                </div>
+                
+                <!-- 收货地址 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">收货地址 <span class="text-red-500">*</span></label>
+                    <textarea id="address" 
+                              name="address"
+                              rows="2"
+                              maxlength="200"
+                              placeholder="请输入详细地址，不少于10个字"
+                              class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-none"></textarea>
+                    <p class="text-red-500 text-xs mt-1 hidden" id="address-error"></p>
+                </div>
+                
+                <!-- 隐藏的规格和数量选择（用于表单验证） -->
+                <div class="hidden">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">产品规格 <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="spec" value="10斤装" class="peer sr-only" checked>
+                                <div class="p-3 rounded-xl border-2 border-blue-500 bg-blue-100 peer-checked:border-blue-500 peer-checked:bg-blue-100 transition-all text-center">
+                                    <div class="font-medium text-gray-800">10斤装</div>
+                                    <div class="text-sm text-blue-600">¥50</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="spec" value="20斤装" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-blue-200 bg-blue-50 peer-checked:border-blue-500 peer-checked:bg-blue-100 transition-all text-center">
+                                    <div class="font-medium text-gray-800">20斤装</div>
+                                    <div class="text-sm text-blue-600">¥80</div>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="text-red-500 text-xs mt-1 hidden" id="spec-error"></p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">购买数量 <span class="text-red-500">*</span></label>
+                        <div class="flex items-center gap-3">
+                            <button type="button" id="qty-decrease" class="w-12 h-12 rounded-xl border-2 border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-600 text-2xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed">−</button>
+                            <input type="number" 
+                                   id="quantity" 
+                                   name="quantity"
+                                   value="1"
+                                   min="1"
+                                   max="10"
+                                   class="w-20 text-center px-3 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-lg font-medium">
+                            <button type="button" id="qty-increase" class="w-12 h-12 rounded-xl border-2 border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-600 text-2xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed">+</button>
+                        </div>
+                        <p class="text-red-500 text-xs mt-1 hidden" id="quantity-error"></p>
+                    </div>
+                </div>
+                
+                <!-- 备注 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">备注（选填）</label>
+                    <textarea id="remark" 
+                              name="remark"
+                              rows="2"
+                              maxlength="200"
+                              placeholder="如有特殊要求请在此说明"
+                              class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-none"></textarea>
+                </div>
+                
+                <!-- 付款信息确认 -->
+                <div class="bg-orange-50 rounded-xl p-4 border border-orange-200">
+                    <h4 class="text-orange-800 font-bold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        付款确认
+                    </h4>
+                    <p class="text-orange-700 text-sm mb-3">付款时请在支付备注中填写手机号后4位（如：1234）</p>
+                    
+                    <!-- 付款时间 -->
+                    <div class="mb-3">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">付款时间</label>
+                        <input type="datetime-local" 
+                               id="pay-time" 
+                               name="pay_time"
+                               class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                    </div>
+                    
+                    <!-- 付款备注 -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">付款备注（手机号后4位） <span class="text-red-500">*</span></label>
+                        <input type="text" 
+                               id="pay-note" 
+                               name="pay_note"
+                               maxlength="4"
+                               placeholder="请填写您在付款时填写的备注"
+                               class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                        <p class="text-red-500 text-xs mt-1 hidden" id="pay-note-error"></p>
+                    </div>
+                </div>
+                
+                <!-- 提交按钮 -->
+                <button type="submit" 
+                        id="submit-btn"
+                        class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold text-lg shadow-lg hover:from-orange-600 hover:to-orange-700 transform hover:scale-[1.02] transition-all disabled:from-gray-400 disabled:to-gray-500 disabled:transform-none disabled:cursor-not-allowed">
+                    提交订单
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- 底部须知区 -->
+    <footer class="bg-gray-800 text-gray-300 py-6 mt-8">
+        <div class="max-w-4xl mx-auto px-4">
+            <h4 class="text-orange-400 font-bold mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                发货须知
+            </h4>
+            <ul class="text-sm space-y-2">
+                <li class="flex items-start gap-2">
+                    <span class="text-orange-400 mt-1">•</span>
+                    <span>下单后48小时内发货，默认发中通快递</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-orange-400 mt-1">•</span>
+                    <span>新疆、西藏、内蒙古等偏远地区需补运费差价</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-orange-400 mt-1">•</span>
+                    <span>收到货后请24小时内检查，如有坏果请拍照联系客服处理</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-orange-400 mt-1">•</span>
+                    <span>坏果包赔，您放心购买</span>
+                </li>
+            </ul>
+            <div class="border-t border-gray-700 mt-4 pt-4 text-center text-xs text-gray-500">
+                <p>© 2024 奉节脐橙 | 自家果园 品质保证</p>
+                <p class="mt-1">几十年老树结的好橙子</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 弹窗遮罩 -->
+    <div id="modal-overlay" class="modal-overlay fixed inset-0 hidden z-50 flex items-center justify-center p-4">
+        <!-- 提示弹窗 -->
+        <div id="alert-modal" class="bg-white rounded-2xl p-6 max-w-sm w-full hidden fade-in shadow-2xl">
+            <div class="text-center">
+                <div id="alert-icon" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center">
+                    <!-- 图标动态插入 -->
+                </div>
+                <h3 id="alert-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+                <p id="alert-message" class="text-gray-600 text-sm mb-6"></p>
+                <button onclick="closeAlertModal()" 
+                        class="w-full py-3 rounded-xl bg-orange-500 text-white font-medium hover:bg-orange-600 transition-all">
+                    确定
+                </button>
+            </div>
+        </div>
+        
+        <!-- 二维码放大弹窗 -->
+        <div id="qr-modal" class="hidden fade-in" onclick="closeQrModal()">
+            <img id="qr-large" src="" alt="收款码" class="max-w-[90vw] max-h-[90vh] rounded-lg shadow-2xl">
+            <p class="text-white text-center mt-4 text-sm">点击任意位置关闭</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // 配置信息 - 请根据实际情况修改
+        // ============================================
+        const CONFIG = {
+            // SheetDB API 配置
+            sheetdb: {
+                endpoint: 'https://sheetdb.io/api/v1/kztgcrcspie8y', // 替换为你的SheetDB endpoint
+                apiKey: '28u65toh255lzxe92jlvdzz3orqzmrxdwt8ojp6d' // 替换为你的API密钥
+            }
+        };
+
+        // ============================================
+        // 工具函数
+        // ============================================
+        
+        // 显示错误信息
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        // 隐藏错误信息
+        function hideError(elementId) {
+            const errorEl = document.getElementById(elementId);
+            if (errorEl) {
+                errorEl.classList.add('hidden');
+            }
+        }
+        
+        // 验证姓名
+        function validateName(value) {
+            const trimmed = value.trim();
+            if (!trimmed) return '请输入收货人姓名';
+            if (trimmed.length < 2) return '姓名至少2个字符';
+            if (trimmed.length > 10) return '姓名最多10个字符';
+            return null;
+        }
+        
+        // 验证手机号
+        function validatePhone(value) {
+            const digits = value.replace(/\D/g, '');
+            if (!digits) return '请输入手机号';
+            if (digits.length !== 11) return '手机号必须是11位数字';
+            if (!/^1[3-9]\d{9}$/.test(digits)) return '请输入正确的手机号格式';
+            return null;
+        }
+        
+        // 验证地址
+        function validateAddress(value) {
+            const trimmed = value.trim();
+            if (!trimmed) return '请输入收货地址';
+            if (trimmed.length < 10) return '地址至少10个字符';
+            return null;
+        }
+        
+        // 验证规格
+        function validateSpec() {
+            const specEl = document.querySelector('input[name="spec"]:checked');
+            if (!specEl) return '请选择产品规格';
+            return null;
+        }
+        
+        // 验证数量
+        function validateQuantity(value) {
+            const num = parseInt(value);
+            if (isNaN(num) || num < 1) return '数量至少为1';
+            if (num > 10) return '数量最多为10';
+            return null;
+        }
+        
+        // 验证付款备注
+        function validatePayNote(value) {
+            const trimmed = value.trim();
+            if (!trimmed) return '请填写付款备注';
+            if (!/^\d{4}$/.test(trimmed)) return '请填写4位数字（手机号后4位）';
+            return null;
+        }
+
+        // 显示提示弹窗
+        function showAlertModal(title, message, isSuccess) {
+            const overlay = document.getElementById('modal-overlay');
+            const modal = document.getElementById('alert-modal');
+            const icon = document.getElementById('alert-icon');
+            const titleEl = document.getElementById('alert-title');
+            const messageEl = document.getElementById('alert-message');
+            
+            // 设置图标
+            if (isSuccess) {
+                icon.innerHTML = '<svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+                icon.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center';
+            } else {
+                icon.innerHTML = '<svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+                icon.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center';
+            }
+            
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('fade-in');
+        }
+        
+        function closeAlertModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.getElementById('alert-modal').classList.add('hidden');
+        }
+        
+        // 显示/关闭二维码放大弹窗
+        function openQrModal(src) {
+            const overlay = document.getElementById('modal-overlay');
+            const qrModal = document.getElementById('qr-modal');
+            const qrLarge = document.getElementById('qr-large');
+            
+            qrLarge.src = src;
+            overlay.classList.remove('hidden');
+            qrModal.classList.remove('hidden');
+        }
+        
+        function closeQrModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.getElementById('qr-modal').classList.add('hidden');
+        }
+
+        // 更新按钮状态
+        function updateSubmitButton() {
+            const btn = document.getElementById('submit-btn');
+            const nameValid = !validateName(document.getElementById('name').value);
+            const phoneValid = !validatePhone(document.getElementById('phone').value);
+            const addressValid = !validateAddress(document.getElementById('address').value);
+            const specValid = !!document.querySelector('input[name="spec"]:checked');
+            const qtyValid = !validateQuantity(document.getElementById('quantity').value);
+            
+            btn.disabled = !(nameValid && phoneValid && addressValid && specValid && qtyValid);
+        }
+
+        // ============================================
+        // 页面初始化
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('order-form');
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const addressInput = document.getElementById('address');
+            const quantityInput = document.getElementById('quantity');
+            const decreaseBtn = document.getElementById('qty-decrease');
+            const increaseBtn = document.getElementById('qty-increase');
+            
+            // ============================================
+            // 表单验证事件
+            // ============================================
+            
+            // 姓名验证
+            nameInput.addEventListener('input', function() {
+                hideError('name-error');
+                updateSubmitButton();
+            });
+            
+            nameInput.addEventListener('blur', function() {
+                const error = validateName(this.value);
+                if (error) showError('name-error', error);
+            });
+            
+            // 手机号验证 - 过滤非数字字符
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+                hideError('phone-error');
+                updateSubmitButton();
+            });
+            
+            phoneInput.addEventListener('blur', function() {
+                const error = validatePhone(this.value);
+                if (error) showError('phone-error', error);
+            });
+            
+            // 地址验证
+            addressInput.addEventListener('input', function() {
+                hideError('address-error');
+                updateSubmitButton();
+            });
+            
+            addressInput.addEventListener('blur', function() {
+                const error = validateAddress(this.value);
+                if (error) showError('address-error', error);
+            });
+            
+            // 规格验证
+            document.querySelectorAll('input[name="spec"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const spec = this.value;
+                    document.querySelectorAll('.spec-btn').forEach(btn => {
+                        if (btn.dataset.spec === spec) {
+                            document.getElementById('price-display').textContent = btn.dataset.price;
+                            document.getElementById('unit-display').textContent = `/箱（${spec}）`;
+                        }
+                    });
+                    hideError('spec-error');
+                    updateSubmitButton();
+                });
+            });
+            
+            // 数量验证
+            quantityInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+                hideError('quantity-error');
+                updateSubmitButton();
+            });
+            
+            quantityInput.addEventListener('blur', function() {
+                const error = validateQuantity(this.value);
+                if (error) showError('quantity-error', error);
+            });
+            
+            // 付款备注验证
+            document.getElementById('pay-note').addEventListener('input', function() {
+                hideError('pay-note-error');
+            });
+            
+            document.getElementById('pay-note').addEventListener('blur', function() {
+                const error = validatePayNote(this.value);
+                if (error) showError('pay-note-error', error);
+            });
+            
+            // 数量增减按钮
+            decreaseBtn.addEventListener('click', function() {
+                let qty = parseInt(quantityInput.value) || 1;
+                if (qty > 1) {
+                    quantityInput.value = qty - 1;
+                    hideError('quantity-error');
+                    updateSubmitButton();
+                }
+            });
+            
+            increaseBtn.addEventListener('click', function() {
+                let qty = parseInt(quantityInput.value) || 1;
+                if (qty < 10) {
+                    quantityInput.value = qty + 1;
+                    hideError('quantity-error');
+                    updateSubmitButton();
+                }
+            });
+            
+            // ============================================
+            // 商品数量选择和总金额计算
+            // ============================================
+            const productQtyInput = document.getElementById('product-quantity');
+            const productQtyDecrease = document.getElementById('product-qty-decrease');
+            const productQtyIncrease = document.getElementById('product-qty-increase');
+            const totalPriceEl = document.getElementById('total-price');
+            
+            function updateTotalPrice() {
+                const qty = parseInt(productQtyInput.value) || 1;
+                const price = parseInt(document.getElementById('price-display').textContent) || 50;
+                totalPriceEl.textContent = price * qty;
+            }
+            
+            productQtyDecrease.addEventListener('click', function() {
+                let qty = parseInt(productQtyInput.value) || 1;
+                if (qty > 1) {
+                    productQtyInput.value = qty - 1;
+                    updateTotalPrice();
+                }
+            });
+            
+            productQtyIncrease.addEventListener('click', function() {
+                let qty = parseInt(productQtyInput.value) || 1;
+                if (qty < 10) {
+                    productQtyInput.value = qty + 1;
+                    updateTotalPrice();
+                }
+            });
+            
+            productQtyInput.addEventListener('input', function() {
+                updateTotalPrice();
+            });
+            
+            productQtyInput.addEventListener('change', function() {
+                let qty = parseInt(this.value) || 1;
+                if (qty < 1) qty = 1;
+                if (qty > 10) qty = 10;
+                this.value = qty;
+                updateTotalPrice();
+            });
+            
+            // ============================================
+            // 商品规格卡片联动效果
+            // ============================================
+            document.querySelectorAll('.spec-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const spec = this.dataset.spec;
+                    const price = this.dataset.price;
+                    
+                    // 更新表单中的规格选择
+                    document.querySelectorAll('input[name="spec"]').forEach(radio => {
+                        if (radio.value === spec) {
+                            radio.checked = true;
+                        }
+                    });
+                    
+                    // 更新价格显示
+                    document.getElementById('price-display').textContent = price;
+                    
+                    // 更新单位显示
+                    document.getElementById('unit-display').textContent = `/箱（${spec}）`;
+                    
+                    // 更新按钮样式
+                    document.querySelectorAll('.spec-btn').forEach(b => {
+                        b.classList.remove('border-orange-500', 'bg-orange-50');
+                        b.classList.add('border-gray-200', 'bg-white');
+                        const icon = b.querySelector('.check-icon');
+                        if (icon) {
+                            icon.classList.add('opacity-0');
+                        }
+                    });
+                    this.classList.remove('border-gray-200', 'bg-white');
+                    this.classList.add('border-orange-500', 'bg-orange-50');
+                    const selectedIcon = this.querySelector('.check-icon');
+                    if (selectedIcon) {
+                        selectedIcon.classList.remove('opacity-0');
+                    }
+                    
+                    hideError('spec-error');
+                    updateSubmitButton();
+                    updateTotalPrice();
+                });
+            });
+            
+            // ============================================
+            // 表单提交
+            // ============================================
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submit-btn');
+                
+                // 最终验证
+                const nameError = validateName(nameInput.value);
+                const phoneError = validatePhone(phoneInput.value);
+                const addressError = validateAddress(addressInput.value);
+                const specError = validateSpec();
+                const qtyError = validateQuantity(quantityInput.value);
+                const payNoteError = validatePayNote(document.getElementById('pay-note').value);
+                
+                if (nameError || phoneError || addressError || specError || qtyError || payNoteError) {
+                    if (nameError) showError('name-error', nameError);
+                    if (phoneError) showError('phone-error', phoneError);
+                    if (addressError) showError('address-error', addressError);
+                    if (specError) showError('spec-error', specError);
+                    if (qtyError) showError('quantity-error', qtyError);
+                    if (payNoteError) showError('pay-note-error', payNoteError);
+                    return;
+                }
+                
+                // 禁用按钮，显示提交中
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>提交中...';
+                
+                // 准备提交数据
+                const formData = {
+                    姓名: nameInput.value.trim(),
+                    电话: phoneInput.value.replace(/\D/g, ''),
+                    地址: addressInput.value.trim(),
+                    规格: document.querySelector('input[name="spec"]:checked').value,
+                    数量: parseInt(quantityInput.value),
+                    备注: document.getElementById('remark').value.trim(),
+                    付款时间: document.getElementById('pay-time').value || '',
+                    付款备注: document.getElementById('pay-note').value.trim(),
+                    提交时间: new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+                };
+                
+                try {
+                    // 调用 SheetDB API
+                    const response = await fetch(CONFIG.sheetdb.endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${CONFIG.sheetdb.apiKey}`
+                        },
+                        body: JSON.stringify({ data: formData })
+                    });
+                    
+                    if (response.ok) {
+                        showAlertModal('提交成功！', '感谢您的订单，我们会尽快为您发货', true);
+                        form.reset();
+                        document.getElementById('price-display').textContent = '50';
+                        document.querySelectorAll('.spec-btn').forEach(b => {
+                            b.classList.remove('border-orange-500', 'bg-orange-50');
+                            b.classList.add('border-gray-200', 'bg-white');
+                            const icon = b.querySelector('.check-icon');
+                            if (icon) {
+                                icon.classList.add('opacity-0');
+                            }
+                        });
+                        document.getElementById('total-price').textContent = '50';
+                    } else {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.message || '提交失败，请稍后重试');
+                    }
+                } catch (error) {
+                    console.error('提交错误:', error);
+                    showAlertModal('提交失败', error.message || '网络错误，请检查网络连接后重试', false);
+                } finally {
+                    // 恢复按钮状态
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '提交订单';
+                }
+            });
+            
+            // 初始化按钮状态
+            updateSubmitButton();
+            
+            // ============================================
+            // 轮播图功能
+            // ============================================
+            const carousel = document.getElementById('product-carousel');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.getElementById('carousel-prev');
+            const nextBtn = document.getElementById('carousel-next');
+            let currentIndex = 0;
+            
+            carousel.addEventListener('scroll', function() {
+                const scrollLeft = carousel.scrollLeft;
+                const itemWidth = 288 + 16;
+                const index = Math.round(scrollLeft / itemWidth);
+                currentIndex = Math.max(0, Math.min(index, 3));
+                
+                dots.forEach((dot, i) => {
+                    if (i === currentIndex) {
+                        dot.classList.remove('bg-orange-200');
+                        dot.classList.add('bg-orange-500');
+                    } else {
+                        dot.classList.remove('bg-orange-500');
+                        dot.classList.add('bg-orange-200');
+                    }
+                });
+                
+                prevBtn.style.opacity = currentIndex > 0 ? '1' : '0';
+                nextBtn.style.opacity = currentIndex < 3 ? '1' : '0';
+            });
+            
+            window.scrollToImage = function(index) {
+                const itemWidth = 288 + 16;
+                carousel.scrollTo({ left: index * itemWidth, behavior: 'smooth' });
+            };
+            
+            window.prevImage = function() {
+                if (currentIndex > 0) {
+                    scrollToImage(currentIndex - 1);
+                }
+            };
+            
+            window.nextImage = function() {
+                if (currentIndex < 3) {
+                    scrollToImage(currentIndex + 1);
+                }
+            };
+        });
+
+        // ============================================
+        // 点击遮罩关闭弹窗
+        // ============================================
+        document.getElementById('modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAlertModal();
+                closeQrModal();
+            }
+        });
+        
+        // ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAlertModal();
+                closeQrModal();
+            }
+        });
+    </script>
+</body>
+</html>
